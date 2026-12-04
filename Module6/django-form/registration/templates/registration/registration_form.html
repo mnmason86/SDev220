@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Student Registration</title>
+</head>
+<body>
+    <h1>Student Registration</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <p>
+            {{ form.student_name.label_tag }}<br>
+            {{ form.student_name }}
+            {{ form.student_name.errors }}
+        </p>
+
+        <p>
+            {{ form.student_id.label_tag }}<br>
+            {{ form.student_id }}
+            {{ form.student_id.errors }}
+        </p>
+
+        <p>
+            {{ form.student_major.label_tag }}<br>
+            {{ form.student_major }}
+            {{ form.student_major.errors }}
+        </p>
+
+        <p>
+            {{ form.major.label_tag }}<br>
+            {{ form.major }}
+            {{ form.major.errors }}
+        </p>
+
+        <fieldset>
+            <legend>{{ form.class_standing.label }}</legend>
+            {{ form.class_standing }}
+            {{ form.class_standing.errors }}
+        </fieldset>
+
+        <fieldset>
+            <legend>{{ form.programming_languages.label }}</legend>
+            {{ form.programming_languages }}
+            {{ form.programming_languages.errors }}
+        </fieldset>
+
+        <p>
+            {{ form.expected_graduation_year.label_tag }}<br>
+            {{ form.expected_graduation_year }}
+            {{ form.expected_graduation_year.errors }}
+        </p>
+
+        <p>
+            {{ form.comments.label_tag }}<br>
+            {{ form.comments }}
+            {{ form.comments.errors }}
+        </p>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Registration Confirmation</title>
+</head>
+<body>
+    <h1>Student Registration Summary</h1>
+
+    <p><strong>Student Name:</strong> {{ student.student_name }}</p>
+    <p><strong>Student ID:</strong> {{ student.student_id }}</p>
+    <p><strong>Major:</strong> {{ student.student_major }}</p>
+    <p><strong>Class Standing:</strong> {{ student.class_standing }}</p>
+
+    <p><strong>Programming Languages:</strong>
+        {% for language in student.programming_languages %}
+            {{ language }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+            None selected
+        {% endfor %}
+    </p>
+
+    <p><strong>Expected Graduation:</strong>
+        {{ student.expected_graduation_year }}
+    </p>
+
+    {% if student.comments %}
+        <p><strong>Comments:</strong> {{ student.comments }}</p>
+    {% endif %}
+
+    <p><a href="{% url 'register_student' %}">Return to registration form</a></p>
+</body>
+</html>
